@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ФинФак — управленческий учёт для бизнеса</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --text: #0f172a;
+        --accent: #e11d48;
+        --muted-border: #e5e7eb;
+        --muted-text: #94a3b8;
+        --soft: #f8fafc;
+        --radius: 18px;
+        --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      body {
+        line-height: 1.55;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 88px 0;
+      }
+
+      .section-title {
+        margin: 0 0 16px;
+        font-size: clamp(1.9rem, 4vw, 2.5rem);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .section-subtitle {
+        margin: 0;
+        color: #334155;
+        max-width: 760px;
+        font-size: 1.06rem;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--muted-border);
+      }
+
+      .topbar-inner {
+        height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .logo {
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+      }
+
+      .nav a {
+        text-decoration: none;
+        color: #1e293b;
+        font-weight: 500;
+        font-size: 0.96rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        border: 1px solid transparent;
+        padding: 12px 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .btn-accent {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 10px 18px rgba(225, 29, 72, 0.22);
+      }
+
+      .btn-accent:hover {
+        background: #be123c;
+      }
+
+      .btn-ghost {
+        border-color: var(--muted-border);
+        color: var(--text);
+        background: #fff;
+      }
+
+      .hero {
+        padding-top: 72px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 34px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        line-height: 1.13;
+        letter-spacing: -0.03em;
+        max-width: 18ch;
+      }
+
+      .hero p {
+        margin: 22px 0 30px;
+        font-size: 1.1rem;
+        color: #334155;
+        max-width: 62ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .interface {
+        border: 1px solid var(--muted-border);
+        border-radius: 20px;
+        padding: 20px;
+        background: var(--soft);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-visual {
+        display: grid;
+        gap: 12px;
+      }
+
+      .hero-visual img {
+        width: 100%;
+        border-radius: 20px;
+        border: 1px solid var(--muted-border);
+        box-shadow: var(--shadow);
+        background: #fff;
+      }
+
+      .trust-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .trust-strip div {
+        border: 1px solid var(--muted-border);
+        border-radius: 12px;
+        background: #fff;
+        padding: 10px 12px;
+        text-align: center;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: #334155;
+      }
+
+      .panel-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .chip,
+      .tile,
+      .line {
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid var(--muted-border);
+      }
+
+      .chip {
+        padding: 14px;
+      }
+
+      .chip strong {
+        font-size: 1.1rem;
+        display: block;
+      }
+
+      .accent {
+        color: var(--accent);
+      }
+
+      .line-chart {
+        margin: 12px 0;
+        padding: 16px;
+        background: #fff;
+        border: 1px solid var(--muted-border);
+        border-radius: 14px;
+        height: 130px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .line {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 16px;
+        height: 72px;
+        border: none;
+        background: linear-gradient(to top, rgba(225, 29, 72, 0.13), rgba(225, 29, 72, 0));
+      }
+
+      .line::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-bottom: 3px solid var(--accent);
+        border-radius: 999px;
+        transform: skewX(-18deg) translateX(-5px);
+      }
+
+      .table {
+        display: grid;
+        gap: 8px;
+      }
+
+      .table div {
+        border: 1px solid var(--muted-border);
+        border-radius: 12px;
+        background: #fff;
+        height: 36px;
+      }
+
+      .cards-grid {
+        margin-top: 26px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .grid-5 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--muted-border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+
+      .card h3 {
+        margin: 0 0 9px;
+        font-size: 1.1rem;
+        line-height: 1.3;
+      }
+
+      .card p {
+        margin: 0;
+        color: #475569;
+      }
+
+      .promise {
+        margin-top: 20px;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .icon {
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--muted-border);
+        border-radius: 10px;
+        margin-bottom: 14px;
+        position: relative;
+      }
+
+      .icon::before,
+      .icon::after {
+        content: "";
+        position: absolute;
+        background: var(--accent);
+        opacity: 0.95;
+      }
+
+      .icon::before {
+        width: 18px;
+        height: 2px;
+        left: 9px;
+        top: 17px;
+      }
+
+      .icon::after {
+        width: 2px;
+        height: 18px;
+        left: 17px;
+        top: 9px;
+      }
+
+      .logos {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .logo-box {
+        border: 1px solid var(--muted-border);
+        border-radius: 14px;
+        text-align: center;
+        padding: 16px 8px;
+        color: #64748b;
+        font-size: 0.92rem;
+        background: #fff;
+      }
+
+      .steps {
+        counter-reset: step;
+        display: grid;
+        gap: 14px;
+        margin-top: 26px;
+      }
+
+      .step {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .step::before {
+        counter-increment: step;
+        content: counter(step);
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        border: 1px solid var(--muted-border);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .result-banner {
+        margin-top: 20px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: #fff;
+        padding: 18px 20px;
+        font-weight: 600;
+      }
+
+      .pricing .card {
+        padding-bottom: 18px;
+      }
+
+      .price-badge {
+        display: inline-block;
+        font-size: 0.82rem;
+        color: var(--accent);
+        border: 1px solid #fecdd3;
+        background: #fff1f2;
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+
+      .card ul {
+        padding-left: 18px;
+        color: #334155;
+        margin: 14px 0 18px;
+      }
+
+      .faq {
+        display: grid;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
+      details {
+        border: 1px solid var(--muted-border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        background: #fff;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      details p {
+        margin: 8px 0 0;
+        color: #475569;
+      }
+
+      .cta {
+        border: 1px solid var(--muted-border);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+      }
+
+      form {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        border: 1px solid var(--muted-border);
+        border-radius: 12px;
+        padding: 12px 13px;
+        font: inherit;
+        color: var(--text);
+      }
+
+      .full {
+        grid-column: 1 / -1;
+      }
+
+      .caption {
+        color: #64748b;
+        font-size: 0.9rem;
+        margin: 12px 0 0;
+      }
+
+      footer {
+        margin-top: 70px;
+        border-top: 1px solid var(--muted-border);
+        padding: 26px 0 42px;
+        color: #475569;
+      }
+
+      .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 34px;
+        justify-content: space-between;
+      }
+
+      .foot-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .foot-links a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .grid-4,
+        .grid-3,
+        .grid-5 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .logos {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: min(100%, calc(100% - 28px));
+        }
+
+        .topbar-inner {
+          height: auto;
+          padding: 14px 0;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .hero,
+        .section {
+          padding: 58px 0;
+        }
+
+        .hero-grid,
+        .grid-4,
+        .grid-3,
+        .grid-5,
+        form {
+          grid-template-columns: 1fr;
+        }
+
+        .logos {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="logo">Фин<span>Фак</span></div>
+        <nav class="nav" aria-label="Основное меню">
+          <a href="#capabilities">Возможности</a>
+          <a href="#audience">Кому подходит</a>
+          <a href="#implementation">Как внедряем</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+        <a class="btn btn-accent" href="#final-cta">Получить демонстрацию</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section" id="hero">
+        <div class="container hero-grid">
+          <div>
+            <h1>ФинФак — управленческий учёт, который показывает прибыль на цифрах</h1>
+            <p>
+              Платёжный календарь, деньги по счетам, отчёты ОДДС, ОПиУ и управленческий баланс —
+              чтобы решения были не “на ощущениях”, а по фактам.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-accent" href="#final-cta">Бесплатный аудит за 30 минут</a>
+              <a class="btn btn-ghost" href="#capabilities">Посмотреть, как выглядит ФинФак</a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img
+              src="assets/finfak-conversion-hero.svg"
+              alt="Абстрактный экран ФинФак: показатели, график денег, операции и отметка план/факт"
+            />
+            <div class="trust-strip" aria-label="Преимущества диагностики">
+              <div>30–60 минут</div>
+              <div>Без обязательств</div>
+              <div>По вашим данным</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="audience">
+        <div class="container">
+          <h2 class="section-title">Знакомо?</h2>
+          <div class="cards-grid grid-4">
+            <article class="card"><h3>Оборот есть — прибыли не видно</h3></article>
+            <article class="card"><h3>Кассовые разрывы внезапно</h3></article>
+            <article class="card"><h3>Расходы растут, а причины не ясны</h3></article>
+            <article class="card"><h3>Данные в разных местах: банк, 1С, сделки, таблицы</h3></article>
+          </div>
+          <p class="promise">
+            ФинФак собирает всё в одну картину и показывает, что делать дальше.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="container">
+          <h2 class="section-title">Возможности, которые помогают управлять деньгами</h2>
+          <div class="cards-grid grid-4">
+            <article class="card">
+              <div class="icon"></div>
+              <h3>Платёжный календарь и прогноз кассовых разрывов</h3>
+              <p>Понимание, где и когда нужен запас средств, чтобы не срывать обязательства.</p>
+            </article>
+            <article class="card">
+              <div class="icon"></div>
+              <h3>ОДДС: движение денег по счетам и кассам</h3>
+              <p>Полная картина притоков и оттоков по всем источникам и статьям.</p>
+            </article>
+            <article class="card">
+              <div class="icon"></div>
+              <h3>ОПиУ: прибыль и рентабельность по направлениям</h3>
+              <p>Сравнение направлений и поиск точек роста на реальных цифрах.</p>
+            </article>
+            <article class="card">
+              <div class="icon"></div>
+              <h3>Управленческий баланс: “снимок” бизнеса в моменте</h3>
+              <p>Активы, обязательства и капитал в одном отчёте без ручных сводок.</p>
+            </article>
+            <article class="card">
+              <div class="icon"></div>
+              <h3>План/факт по бюджетам и статьям</h3>
+              <p>Сразу видно отклонения и зоны, где нужны управленческие решения.</p>
+            </article>
+            <article class="card">
+              <div class="icon"></div>
+              <h3>Проекты / направления / подразделения</h3>
+              <p>Разделение финансов по структуре бизнеса без потери общей картины.</p>
+            </article>
+            <article class="card">
+              <div class="icon"></div>
+              <h3>Дебиторская и кредиторская задолженность</h3>
+              <p>Контроль сроков и сумм, чтобы не терять деньги и не допускать просрочек.</p>
+            </article>
+            <article class="card">
+              <div class="icon"></div>
+              <h3>Права доступа и согласование платежей</h3>
+              <p>Роли для сотрудников и прозрачный процесс подтверждения расходов.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Подключается к тому, что у вас уже есть</h2>
+          <p class="section-subtitle">Банки, 1С и продажи — чтобы меньше ручной работы.</p>
+          <div class="logos">
+            <div class="logo-box">Банк A<br />Банки</div>
+            <div class="logo-box">Банк B<br />Банки</div>
+            <div class="logo-box">Система Учёта 1<br />Учётные системы</div>
+            <div class="logo-box">Система Учёта 2<br />Учётные системы</div>
+            <div class="logo-box">Продажи 1<br />Продажи</div>
+            <div class="logo-box">Продажи 2<br />Продажи</div>
+          </div>
+          <p class="caption">Список интеграций зависит от тарифа и задач.</p>
+        </div>
+      </section>
+
+      <section class="section" id="implementation">
+        <div class="container">
+          <h2 class="section-title">Внедрение без хаоса</h2>
+          <div class="steps">
+            <div class="step"><div>Короткая диагностика (30–60 минут)</div></div>
+            <div class="step"><div>Настройка структуры: счета, статьи, проекты</div></div>
+            <div class="step"><div>Подключение источников и правила разнесения операций</div></div>
+            <div class="step"><div>Проверка отчётов + обучение команды</div></div>
+          </div>
+          <div class="result-banner">
+            Через 7–14 дней у вас появляется понятная картина денег и прибыли.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="reviews">
+        <div class="container">
+          <h2 class="section-title">Клиенты говорят коротко</h2>
+          <div class="cards-grid grid-5">
+            <article class="card">
+              <h3>Оптовая торговля</h3>
+              <p>Стали видеть прибыль по направлениям и сравнивать их без длинных таблиц. Появилось спокойствие в планировании месяца.</p>
+            </article>
+            <article class="card">
+              <h3>Услуги для бизнеса</h3>
+              <p>Сократили ручной сбор отчётов и перестали тратить вечер пятницы на сводки. Команда быстрее согласует платежи.</p>
+            </article>
+            <article class="card">
+              <h3>Производство</h3>
+              <p>Перестали пропускать обязательные платежи благодаря платёжному календарю. Стало проще держать дисциплину расходов.</p>
+            </article>
+            <article class="card">
+              <h3>Строительство</h3>
+              <p>Нашли лишние расходы по нескольким статьям и перераспределили бюджет. Руководителям теперь проще контролировать проекты.</p>
+            </article>
+            <article class="card">
+              <h3>Розница</h3>
+              <p>Увидели реальную рентабельность по точкам и изменили приоритеты закупок. Решения стали приниматься на фактах, а не по интуиции.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section pricing" id="pricing">
+        <div class="container">
+          <h2 class="section-title">Тарифы под размер бизнеса</h2>
+          <div class="cards-grid grid-3">
+            <article class="card">
+              <span class="price-badge">Старт</span>
+              <h3>Для малого бизнеса на этапе порядка</h3>
+              <ul>
+                <li>Платёжный календарь</li>
+                <li>ОДДС и базовый ОПиУ</li>
+                <li>До 2 направлений учёта</li>
+              </ul>
+              <a class="btn btn-ghost" href="#final-cta">Запросить пробный период</a>
+            </article>
+            <article class="card">
+              <span class="price-badge">Бизнес</span>
+              <h3>Для компаний с несколькими направлениями</h3>
+              <ul>
+                <li>Полный контур отчётности</li>
+                <li>План/факт и бюджеты</li>
+                <li>Расширенные интеграции</li>
+              </ul>
+              <a class="btn btn-accent" href="#final-cta">Получить демонстрацию</a>
+            </article>
+            <article class="card">
+              <span class="price-badge">Команда</span>
+              <h3>Для бизнеса с несколькими ролями и юрлицами</h3>
+              <ul>
+                <li>Права доступа и согласование</li>
+                <li>Проекты и подразделения</li>
+                <li>Приоритетная поддержка</li>
+              </ul>
+              <a class="btn btn-ghost" href="#final-cta">Обсудить условия</a>
+            </article>
+          </div>
+          <p class="promise">Нужна настройка “под ключ”? — Отдельно обсудим на диагностике.</p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <h2 class="section-title">Вопросы и ответы</h2>
+          <div class="faq">
+            <details><summary>Это вместо 1С?</summary><p>Нет. ФинФак дополняет учётные системы и собирает управленческую картину по деньгам, прибыли и обязательствам.</p></details>
+            <details><summary>Сколько времени занимает внедрение?</summary><p>Обычно основные отчёты и структура запускаются за 7–14 дней, в зависимости от исходных данных и количества источников.</p></details>
+            <details><summary>Насколько безопасно?</summary><p>Доступы распределяются по ролям, а действия пользователей фиксируются. Настройки безопасности подбираются под вашу модель работы.</p></details>
+            <details><summary>Что если у нас несколько юрлиц?</summary><p>Можно вести несколько юридических лиц и видеть как общую картину, так и детализацию по каждому из них.</p></details>
+            <details><summary>Можно ли вести проекты?</summary><p>Да, проекты, направления и подразделения настраиваются как отдельные срезы для анализа прибыли и расходов.</p></details>
+            <details><summary>Подойдёт ли для торговли, услуг и строительства?</summary><p>Да, подход подходит для большинства моделей малого и среднего бизнеса, где важны деньги, маржинальность и платежи.</p></details>
+            <details><summary>Сможем ли сами вести дальше?</summary><p>Да. После настройки команда получает инструкции и обучение, чтобы уверенно вести учёт самостоятельно.</p></details>
+            <details><summary>Что нужно от нас на старте?</summary><p>Список счетов, базовые статьи, данные по операциям и ответственный сотрудник для быстрых согласований на этапе запуска.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="final-cta">
+        <div class="container cta">
+          <h2 class="section-title">Покажем, где утекают деньги — и что поправить в первую очередь</h2>
+          <form>
+            <input type="text" placeholder="Имя" required />
+            <input type="text" placeholder="Телефон или мессенджер" required />
+            <input type="text" placeholder="Сфера" required />
+            <input type="text" placeholder="Оборот (необязательно)" />
+            <button class="btn btn-accent full" type="submit">Записаться на бесплатный аудит</button>
+          </form>
+          <p class="caption">Без спама. Только по делу.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-grid">
+        <div>
+          <strong>ФинФак</strong><br />
+          +7 (900) 000-00-00<br />
+          hello@finfak.ru
+        </div>
+        <div class="foot-links">
+          <a href="#hero">Главная</a>
+          <a href="#capabilities">Возможности</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="#faq">Вопросы</a>
+          <a href="#">Политика</a>
+        </div>
+        <div>ООО «ФинФак», ИНН 0000000000, ОГРН 0000000000000</div>
+      </div>
+    </footer>
+  </body>
+</html>
